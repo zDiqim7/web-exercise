@@ -1,41 +1,33 @@
-### Welcome 🙏
+### About 
 
-## About This Repo 
-
-Cuman Tempat saya menaruh latihan dan dokumentasi perjalanan belajar Web Development saya yang berisi kumpulan project-project kecil (Statis) dan tantangan yang saya gunakan untuk mempelajari dasar-dasar pengembangan web: struktur halaman, styling responsif, interaksi DOM, aynsc, model api data, pola dasar JavaScript dan lainnya. 
-
+A place i store my static web projects.
 Inspired by https://github.com/AsmrProg-YT/100-days-of-javascript
 
 ---
 
-## How to Preview 
+### How to Preview
+
 You can type the path manually on your browser
 For example:
 ```
 https://zdiqim7.github.io/web-exercise/03-odin-recipes/index.html
 ```
-And if you want to preview the other project, let say weather-app simply replace /03-odin-recipes/index.html with the corresponding folder name and HTML file name.
+And if you want to preview the other project, let say weather-app simply replace /03-odin-recipes/index.html with the corresponding folder name and HTML file name...
 
-Tech stack : HTML5, CSS3, JavaScript modern (Vanilla JS).
+Just click the following link below tho:
 
----
-
-## Catatan
-
-Beberapa hal yang sudah saya pelajari dan praktikkan:
-- Struktur HTML semantik (header, main, footer) ✅
-- Styling dasar dengan CSS3: box model, typography, warna ✅
-- Layout modern: Flexbox & CSS Grid ✅
-- Responsive design: media queries dan mobile-first ✅
-- JavaScript dasar & modern: let/const, arrow functions, template literals ✅
-- DOM manipulation, event handling, form handling ✅
-- LocalStorage untuk menyimpan data sederhana ✅
-- Debugging & developer tools (console, network) ✅
-- Accessibility awareness (label, alt text) ✅
-- CSS Specificity ✅
-
-Update kalo mood aja
+1. [01 - Mini Google Search](https://zdiqim7.github.io/web-exercise/01-mini-google-search/index.html)
+2. [02 - Hometown (v1)](https://zdiqim7.github.io/web-exercise/02-hometown/hometown-1.html) / [Hometown (v2)](https://zdiqim7.github.io/web-exercise/02-hometown/hometown-2.html)
+3. [03 - Odin Recipes](https://zdiqim7.github.io/web-exercise/03-odin-recipes/index.html)
+4. [04 - Landing Page](https://zdiqim7.github.io/web-exercise/04-landing-page/index.html)
+5. [05 - Weather App](https://zdiqim7.github.io/web-exercise/05-weather-app/index.html)
+6. [06 - Passenger Counter](https://zdiqim7.github.io/web-exercise/06-passenger-counter/enter-page.html)
+7. [07 - Birthday](https://zdiqim7.github.io/web-exercise/07-birthday/index.html)
+8. [08 - QR Code](https://zdiqim7.github.io/web-exercise/08-qrcode/index.html)
+9. [09 - Habit Tracker](https://zdiqim7.github.io/web-exercise/09-habit-tracker/index.html)
+10. [10 - Neobrutalism](https://zdiqim7.github.io/web-exercise/10-neobrutalism/index.html)
+11. ...
 
 ---
 
-Tata~
+it will be update if willing, Tata~
