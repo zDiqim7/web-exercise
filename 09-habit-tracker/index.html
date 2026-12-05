@@ -1,11 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habit Tracker</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember — Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <a href="#" class="brand" id="brand-home">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="flame"></i>
+          </span>
+          <span class="brand-name">Ember</span>
+        </a>
+        <button class="icon-btn sidebar-toggle" id="sidebar-collapse-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <i data-lucide="panel-left"></i>
+        </button>
+      </div>
+
+      <button class="search-trigger" id="search-trigger" type="button" aria-label="Search habits and views">
+        <span class="search-trigger-left">
+          <i data-lucide="search"></i>
+          <span>Search</span>
+        </span>
+        <span class="kbd-group">
+          <kbd>⌘</kbd><kbd>K</kbd>
+        </span>
+      </button>
+
+      <div class="nav-section">
+        <div class="nav-label">Navigation</div>
+        <nav class="nav-list" id="main-nav">
+          <button class="nav-item is-active" data-view="overview" type="button">
+            <span class="nav-item-left">
+              <i data-lucide="layout-grid"></i>
+              <span>Overview</span>
+            </span>
+          </button>
+          <button class="nav-item" data-view="today" type="button">
+            <span class="nav-item-left">
+              <i data-lucide="check-circle-2"></i>
+              <span>Today</span>
+            </span>
+            <span class="nav-badge" id="nav-today-badge">0</span>
+          </button>
+          <button class="nav-item" data-view="habits" type="button">
+            <span class="nav-item-left">
+              <i data-lucide="layers"></i>
+              <span>Habits</span>
+            </span>
+            <span class="nav-count" id="nav-habits-count">0</span>
+          </button>
+          <button class="nav-item" data-view="calendar" type="button">
+            <span class="nav-item-left">
+              <i data-lucide="calendar-days"></i>
+              <span>Calendar</span>
+            </span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="nav-section nav-section-categories">
+        <div class="nav-label-row">
+          <span class="nav-label">Categories</span>
+          <button class="text-btn" id="clear-category-filter" hidden type="button">All</button>
+        </div>
+        <div class="nav-list" id="category-nav"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn-primary btn-full" id="new-habit-sidebar-btn" type="button">
+          <i data-lucide="plus"></i>
+          <span>New Habit</span>
+        </button>
+        <button class="btn-ghost btn-full btn-xs" id="reset-demo-btn" type="button" title="Restore sample 30-day data">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">
+            <i data-lucide="menu"></i>
+          </button>
+          <div class="breadcrumb">
+            <span class="breadcrumb-icon" id="topbar-icon">
+              <i data-lucide="layout-grid"></i>
+            </span>
+            <span class="breadcrumb-title" id="topbar-title">Overview</span>
+          </div>
+          <span class="filter-pill" id="active-category-pill" hidden>
+            <span class="dot" id="active-category-dot"></span>
+            <span id="active-category-name"></span>
+            <button type="button" id="remove-category-pill" aria-label="Clear category filter">
+              <i data-lucide="x"></i>
+            </button>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="date-chip" id="topbar-date">
+            <i data-lucide="calendar"></i>
+            <span id="topbar-date-text"></span>
+          </div>
+          <button class="btn-secondary btn-sm" id="new-habit-topbar-btn" type="button">
+            <i data-lucide="plus"></i>
+            <span>Add Habit</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view-container" tabindex="-1">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Habit Modal -->
+  <div class="modal-backdrop" id="habit-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+      <div class="modal-header">
+        <h2 id="habit-modal-title">New Habit</h2>
+        <button class="icon-btn" id="close-habit-modal" type="button" aria-label="Close modal">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <form id="habit-form" class="modal-body">
+        <input type="hidden" id="habit-id-input">
+
+        <div class="form-group">
+          <label for="habit-name-input">Habit Name</label>
+          <input
+            type="text"
+            id="habit-name-input"
+            placeholder="e.g., Morning Zone 2 Run"
+            maxlength="48"
+            required
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="habit-category-select">Category</label>
+            <select id="habit-category-select"></select>
+          </div>
+          <div class="form-group">
+            <label for="habit-target-input">Weekly Target (days)</label>
+            <input type="number" id="habit-target-input" min="1" max="7" value="7" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Icon</label>
+          <div class="icon-picker" id="icon-picker" role="radiogroup" aria-label="Habit icon"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="habit-note-input">Cue / Note <span class="muted">(optional)</span></label>
+          <input
+            type="text"
+            id="habit-note-input"
+            placeholder="e.g., 30 mins before breakfast"
+            maxlength="72"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-ghost" id="cancel-habit-modal">Cancel</button>
+          <button type="submit" class="btn-primary" id="save-habit-btn">Create Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Search / Command Palette Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="modal modal-search" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="search-modal-input-wrap">
+        <i data-lucide="search"></i>
+        <input
+          type="text"
+          id="quick-search-input"
+          placeholder="Search habits, categories, or jump to view..."
+          autocomplete="off"
+        >
+        <kbd>ESC</kbd>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
 </body>
 </html>
