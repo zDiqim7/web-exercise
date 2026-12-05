@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FFE500">
+  <title>PASSFORGE // Interactive Ticket &amp; Pass Generator</title>
+  <link rel="stylesheet" href="./assets/css/global.css">
+  <link rel="stylesheet" href="./assets/css/main.css">
+</head>
+<body>
+  <!-- Custom Context-Aware Cursor -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <span class="custom-cursor__dot"></span>
+    <span id="custom-cursor-label" class="custom-cursor__label"></span>
+  </div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">PF</span>
+        <div>
+          <h1 class="brand__title">PASSFORGE</h1>
+          <p class="brand__sub">Interactive Ticket / Pass Generator</p>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <button
+          id="mute-toggle"
+          type="button"
+          class="btn-tactile btn-tactile--sm"
+          aria-pressed="false"
+          aria-label="Toggle mechanical sound effects"
+          data-cursor="CLICK!"
+        >
+          SFX: ON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Left Panel: Control Deck -->
+    <section class="control-deck" aria-label="Ticket Controls">
+      <!-- 1. Pass Type -->
+      <div class="deck-section">
+        <div class="deck-label">
+          <span>01 / Pass Template</span>
+          <span class="deck-hint">3 presets</span>
+        </div>
+        <div class="mode-grid" role="group" aria-label="Pass template">
+          <button type="button" class="btn-tactile mode-btn" data-mode="rave" aria-pressed="true" data-cursor="CLICK!">
+            Rave Ticket
+          </button>
+          <button type="button" class="btn-tactile mode-btn" data-mode="hacker" aria-pressed="false" data-cursor="CLICK!">
+            Hacker ID
+          </button>
+          <button type="button" class="btn-tactile mode-btn" data-mode="boarding" aria-pressed="false" data-cursor="CLICK!">
+            Boarding Pass
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Identity & Details -->
+      <div class="deck-section">
+        <div class="deck-label">
+          <span>02 / Holder &amp; Details</span>
+          <span class="deck-hint">Live sync</span>
+        </div>
+
+        <div class="field-group">
+          <label for="input-holder" class="field-label">Holder Name / Handle</label>
+          <input
+            id="input-holder"
+            type="text"
+            class="input-brutal"
+            maxlength="28"
+            placeholder="Your Name or Handle"
+            data-cursor="TYPE"
+          >
+          <p id="holder-error" class="field-error" hidden>Holder name is required before exporting PNG.</p>
+        </div>
+
+        <div class="field-grid">
+          <div class="field-group">
+            <label id="label-field1" for="input-field1" class="field-label">Zone / Tier</label>
+            <input
+              id="input-field1"
+              type="text"
+              class="input-brutal"
+              maxlength="26"
+              placeholder="Zone or Role"
+              data-cursor="TYPE"
+            >
+          </div>
+
+          <div class="field-group">
+            <label id="label-field2" for="input-field2" class="field-label">Doors Open</label>
+            <input
+              id="input-field2"
+              type="text"
+              class="input-brutal"
+              maxlength="26"
+              placeholder="Time or Gate"
+              data-cursor="TYPE"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Neon / Paper Stock -->
+      <div class="deck-section">
+        <div class="deck-label">
+          <span>03 / Card Stock Color</span>
+          <span class="deck-hint">WCAG AA ink</span>
+        </div>
+        <div class="swatch-row" role="group" aria-label="Card background color">
+          <button type="button" class="swatch-btn" data-color="#FFE500" style="background-color: #FFE500;" aria-pressed="true" data-cursor="PICK">
+            ACID
+          </button>
+          <button type="button" class="swatch-btn" data-color="#00F0FF" style="background-color: #00F0FF;" aria-pressed="false" data-cursor="PICK">
+            CYAN
+          </button>
+          <button type="button" class="swatch-btn" data-color="#FF5CA8" style="background-color: #FF5CA8;" aria-pressed="false" data-cursor="PICK">
+            PINK
+          </button>
+          <button type="button" class="swatch-btn" data-color="#B8FF00" style="background-color: #B8FF00;" aria-pressed="false" data-cursor="PICK">
+            LIME
+          </button>
+          <button type="button" class="swatch-btn" data-color="#FFFFFF" style="background-color: #FFFFFF;" aria-pressed="false" data-cursor="PICK">
+            PAPER
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. Stickers -->
+      <div class="deck-section">
+        <div class="deck-label">
+          <span>04 / Stamp Stickers</span>
+          <span class="deck-hint">Max 3, drag on card</span>
+        </div>
+        <div class="sticker-grid" role="group" aria-label="Stickers">
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="verified" aria-pressed="true" data-cursor="CLICK!">VERIFIED</button>
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="all-access" aria-pressed="false" data-cursor="CLICK!">ALL ACCESS</button>
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="no-flash" aria-pressed="false" data-cursor="CLICK!">NO FLASH</button>
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="fragile" aria-pressed="false" data-cursor="CLICK!">FRAGILE</button>
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="vip-001" aria-pressed="false" data-cursor="CLICK!">VIP 001</button>
+          <button type="button" class="btn-tactile sticker-btn" data-sticker="hazard" aria-pressed="false" data-cursor="CLICK!">HIGH VOLT</button>
+        </div>
+      </div>
+
+      <!-- 5. Barcode Style -->
+      <div class="deck-section">
+        <div class="deck-label">
+          <span>05 / Barcode &amp; Serial</span>
+          <span class="deck-hint">Deterministic</span>
+        </div>
+        <div class="barcode-row" role="group" aria-label="Barcode style">
+          <button type="button" class="btn-tactile btn-tactile--sm" data-barcode="code128" aria-pressed="true" data-cursor="CLICK!">CODE-128</button>
+          <button type="button" class="btn-tactile btn-tactile--sm" data-barcode="matrix" aria-pressed="false" data-cursor="CLICK!">2D MATRIX</button>
+          <button type="button" class="btn-tactile btn-tactile--sm" data-barcode="compact" aria-pressed="false" data-cursor="CLICK!">COMPACT</button>
+          <button id="btn-randomize" type="button" class="btn-tactile btn-tactile--sm" data-cursor="CLICK!">NEW SERIAL</button>
+        </div>
+      </div>
+
+      <!-- Export & Reset -->
+      <div class="action-stack">
+        <div class="action-row">
+          <button id="btn-download" type="button" class="btn-tactile btn-tactile--primary" data-cursor="EXPORT">
+            Download PNG (2x)
+          </button>
+          <button id="btn-reset" type="button" class="btn-tactile" data-cursor="CLICK!">
+            Reset
+          </button>
+        </div>
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite">
+          Ready. Hover the pass for 3D tilt or drag stickers directly.
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Live Ticket Stage -->
+    <section class="stage-panel" aria-label="Live Ticket Preview">
+      <div class="stage-frame">
+        <div class="stage-meta-bar">
+          <span>LIVE PREVIEW // 1000 x 560 PX</span>
+          <span id="stage-serial-readout">SERIAL: RV-000000</span>
+        </div>
+
+        <div id="ticket-tilt-wrap" class="ticket-tilt-wrap" data-cursor="TILT">
+          <article id="ticket-card" class="ticket-card">
+            <div class="ticket-sheen" aria-hidden="true"></div>
+            <div class="ticket-notch ticket-notch--top" aria-hidden="true"></div>
+            <div class="ticket-notch ticket-notch--bottom" aria-hidden="true"></div>
+
+            <!-- Main Left Body -->
+            <div class="ticket-main">
+              <div>
+                <div class="ticket-header">
+                  <span id="ticket-kicker" class="ticket-kicker">RAVE PASS // ADMIT ONE</span>
+                  <span id="ticket-serial" class="ticket-serial">RV-000000</span>
+                </div>
+                <p id="ticket-event" class="ticket-event">SUBBASS 04 // WAREHOUSE 09</p>
+              </div>
+
+              <div class="ticket-holder-block">
+                <div id="ticket-holder-label" class="ticket-holder-label">ATTENDEE</div>
+                <h2 id="ticket-holder-name" class="ticket-holder-name">DJ KINETIC</h2>
+              </div>
+
+              <dl class="ticket-meta-grid">
+                <div class="ticket-meta-item">
+                  <dt id="ticket-field1-label">ZONE / TIER</dt>
+                  <dd id="ticket-field1-value">VIP PIT // FLOOR A</dd>
+                </div>
+                <div class="ticket-meta-item">
+                  <dt id="ticket-field2-label">DOORS OPEN</dt>
+                  <dd id="ticket-field2-value">14 DEC // 23:00 WIB</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Stub Right Column -->
+            <aside class="ticket-stub" aria-label="Ticket Stub">
+              <div id="ticket-stub-badge" class="ticket-stub-badge">NO FLASH</div>
+
+              <div class="ticket-barcode-box">
+                <svg id="ticket-barcode-svg" class="ticket-barcode-svg" aria-hidden="true"></svg>
+                <span id="ticket-barcode-code" class="ticket-barcode-code">RV-000000</span>
+              </div>
+
+              <div id="ticket-stub-foot" class="ticket-stub-foot">VALID 1X ENTRY</div>
+            </aside>
+
+            <!-- Draggable Stickers Layer -->
+            <div id="ticket-stickers-layer" class="ticket-stickers-layer"></div>
+          </article>
+        </div>
+
+        <div class="stage-actions">
+          <span class="deck-hint">Tip: drag stickers on the pass, or tab to a sticker and press Space to move it.</span>
+          <button id="btn-copy-serial" type="button" class="btn-tactile btn-tactile--sm" data-cursor="CLICK!">
+            Copy Serial
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./assets/js/app.js"></script>
+</body>
+</html>
